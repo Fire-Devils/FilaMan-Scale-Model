@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waagen-Gehäuse Konzept</title>
+<meta name="claude:search" content="Konzeptskizze für ein 3D-druckbares Gehäuse einer NFC-Filamentwaage mit ESP32, Wägezelle, HX711, PN532 und OLED. Zeigt einen Längsschnitt, eine Draufsicht mit getrennter Mess- und Funkzone, ein schwenkbares Display als Walze direkt an der Tellerkante, Maße und Druckhinweise. Ähnlich einem Produkt-Designblatt oder Konstruktionsentwurf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1012);--ink:light-dark(#121316,#eceef0);--mut:light-dark(#5b5f66,#a3a8b0);--line:light-dark(#d9dbdf,#2c2f34);
+--shell:light-dark(#2b2e33,#3a3e45);--shell2:light-dark(#1d1f23,#26292e);--shellhi:light-dark(#4a4f57,#5a606a);
+--acc:#ff6a13;--accsoft:light-dark(#fff0e6,#2a1a10);--metal:light-dark(#c9ced6,#8d949e);--metal2:light-dark(#9aa1ab,#646b75);--field:light-dark(#f3f4f6,#17191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}
+p{max-width:68ch;margin:0 0 1em}
+.lead{color:var(--mut);font-size:17px}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+.lbl{font-size:15px}.sm{font-size:13px;fill:var(--mut)}
+.top{background:var(--field)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:3px solid var(--ink)}
+.figs div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(26px,3.4vw,38px)/1.1 "Space Grotesk",sans-serif}
+.figs b.a{color:var(--acc)}
+.figs span{color:var(--mut);font-size:14px}
+ol.why{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+ol.why li{border-top:1px solid var(--line);padding-top:14px}
+ol.why strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+<h1>Messen hinten, funken vorn</h1>
+<p class="lead">Überarbeiteter Entwurf: Die Wägezelle und der HX711 sitzen hinten in einer abgeschirmten Kammer. Alles, was funkt oder taktet, sitzt vorn. Das Display ist eine drehbare Walze direkt an der Tellerkante, die Waage ist dadurch 29 mm kürzer als im letzten Entwurf.</p>
+<div class="scroll">
+<svg viewBox="0 0 880 465" style="min-width:680px" role="img" aria-label="Längsschnitt von hinten (links) nach vorn (rechts): HX711 und festes Zellenende hinten, PN532 und ESP32 vorn im Gehäuse, Display-Walze direkt an der Tellerkante">
+<defs><linearGradient id="gMetal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--metal)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>
+<path d="M30 350 H850" stroke="var(--line)" stroke-width="2"/>
+<!-- spool ghost + tag -->
+<rect x="66" y="205" width="588" height="22" fill="none" stroke="var(--mut)" stroke-dasharray="6 6"/>
+<text x="300" y="221" class="sm">Spule</text>
+<rect x="492" y="221" width="46" height="6" fill="var(--acc)"/>
+<!-- plate -->
+<rect x="60" y="227" width="600" height="15" rx="3" fill="var(--shell)"/>
+<!-- body -->
+<rect x="90" y="251" width="540" height="90" rx="4" fill="var(--shell)"/>
+<rect x="97" y="257" width="526" height="77" fill="var(--field)"/>
+<rect x="344" y="250" width="50" height="8" fill="var(--field)"/>
+<rect x="445" y="254" width="140" height="4" fill="var(--field)"/>
+<g fill="var(--shell2)"><rect x="120" y="341" width="30" height="9" rx="2"/><rect x="570" y="341" width="30" height="9" rx="2"/><rect x="690" y="341" width="30" height="9" rx="2"/></g>
+<!-- shield wall -->
+<path d="M215 257 V281 M215 319 V334" stroke="var(--acc)" stroke-width="5"/>
+<!-- load cell -->
+<rect x="150" y="319" width="42" height="15" fill="var(--shell)"/>
+<rect x="150" y="281" width="240" height="38" rx="3" fill="url(#gMetal)"/>
+<rect x="246" y="293" width="48" height="14" rx="7" fill="var(--field)"/>
+<rect x="352" y="323" width="34" height="11" fill="var(--shell)"/>
+<rect x="350" y="242" width="38" height="39" fill="var(--acc)"/>
+<!-- hx711 -->
+<rect x="102" y="322" width="40" height="6" fill="#1d7a3a"/>
+<path d="M150 304 C140 306 134 312 130 322" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+<!-- digital lines -->
+<path d="M142 331 H486" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5"/>
+<!-- pn532 -->
+<g fill="var(--shell)"><rect x="456" y="277" width="6" height="57"/><rect x="567" y="277" width="6" height="57"/></g>
+<rect x="450" y="271" width="129" height="6" fill="#1f4fae"/>
+<g fill="none" stroke="var(--acc)" stroke-dasharray="3 4"><path d="M485 266 Q515 240 545 266"/><path d="M470 262 Q515 222 560 262"/></g>
+<path d="M600 227 V274 M594 227 H606 M594 274 H606" stroke="var(--ink)" fill="none"/>
+<!-- esp32 in body -->
+<rect x="486" y="318" width="74" height="6" fill="#16181b"/>
+<!-- console + roller -->
+<rect x="630" y="296" width="108" height="45" rx="4" fill="var(--shell)"/>
+<circle cx="684" cy="293" r="48" fill="var(--shellhi)" stroke="var(--shell2)" stroke-width="3"/>
+<g transform="rotate(45 684 293)"><rect x="650" y="249" width="68" height="10" rx="2" fill="#0a0b0c"/></g>
+<circle cx="684" cy="293" r="5" fill="var(--shell2)"/>
+<path d="M684 231 A62 62 0 0 1 746 293" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"/>
+<!-- leaders -->
+<g stroke="var(--mut)" fill="none">
+<path d="M160 227 V176"/><path d="M369 244 V176"/><path d="M515 221 V176"/><path d="M600 227 V176"/>
+<path d="M122 328 V372"/><path d="M260 319 V372"/><path d="M369 334 V372"/><path d="M470 277 V372"/><path d="M550 324 V360 H600 V372"/><path d="M726 330 V372"/>
+</g>
+<g class="lbl" text-anchor="middle">
+<text x="160" y="168">Teller Ø 200</text>
+<text x="369" y="168" style="fill:var(--acc)">Träger, wird mitgewogen</text>
+<text x="515" y="168">Tag</text>
+<text x="640" y="168">Abstand ≈ 15 mm</text>
+<text x="775" y="226" style="fill:var(--acc)">15°–75°</text>
+<text x="122" y="390">HX711</text><text x="122" y="407" class="sm">Kabel &lt; 5 cm</text>
+<text x="260" y="390">Wägezelle 5 kg</text><text x="260" y="407" class="sm">festes Ende hinten</text>
+<text x="369" y="390">Anschlag</text><text x="369" y="407" class="sm">1 mm Luft</text>
+<text x="470" y="390">PN532</text><text x="470" y="407" class="sm">Höhe einstellbar</text>
+<text x="600" y="390">ESP32</text><text x="600" y="407" class="sm">links daneben</text>
+<text x="740" y="390">Display-Walze</text><text x="740" y="407" class="sm">Ø 32, schwenkbar</text>
+</g>
+<rect x="90" y="428" width="125" height="6" fill="var(--acc)"/><rect x="445" y="428" width="293" height="6" fill="var(--shell)"/>
+<path d="M215 431 H445" stroke="var(--mut)" stroke-dasharray="4 4"/>
+<g class="lbl"><text x="90" y="454">Messzone</text><text x="330" y="454" text-anchor="middle" class="sm">≈ 85 mm frei, nur 4 digitale Leitungen</text><text x="445" y="454">Funkzone</text></g>
+</svg>
+</div>
+<p class="note">Schnitt von hinten (links) nach vorn (rechts). Konzeptskizze, Maße sind Startwerte für das CAD und nicht am Gerät gemessen.</p>
+</div></section>
+
+<section class="band top"><div class="wrap">
+<div class="figs">
+<div><b>Ø 200</b><span>Teller in mm, passt auf 220er Druckbetten</span></div>
+<div><b class="a">226</b><span>mm Gesamtlänge statt 255. Gehäuse Ø 180, Konsole 84 × 40</span></div>
+<div><b>41</b><span>mm Höhe bis Telleroberkante</span></div>
+<div><b class="a">&lt; 5</b><span>cm Zellenkabel bis zum HX711</span></div>
+<div><b>≈ 120</b><span>mm vom HX711 zum PN532, etwa 140 zum ESP32 (Mitte zu Mitte)</span></div>
+<div><b>≈ 15</b><span>mm PN532 → Tag, per Hülsen einstellbar</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Was aus der bisherigen Arbeit an der Waage einfließt</h2>
+<table class="stack">
+<thead><tr><th>Befund</th><th>Woher</th><th>Folge für das Gehäuse</th></tr></thead>
+<tbody>
+<tr><td>NFC-Abfrage lässt das Gewicht um etwa 10 g streuen, ohne NFC 0,36 g</td><td>Issue #34, Messung eines Nutzers</td><td>PN532 und seine Leitungen bleiben vorn, rund 120 mm vom HX711 (Mitte zu Mitte), zwischen den Platinen bleiben etwa 85 mm frei. Die Firmware-Option „NFC nur bei stabilem Gewicht“ bleibt als Rückfall.</td></tr>
+<tr><td>Zu kleiner Abstand zwischen PN532 und Tag führt zu schwacher oder keiner Verbindung</td><td>FilaLite: flache und um 10 mm höhere Variante</td><td>Kein möglichst dünnes Fenster. Ziel etwa 15 mm, der PN532 sitzt auf Hülsen und lässt sich in der Höhe ändern.</td></tr>
+<tr><td>17 dBm Sendeleistung führte zu WLAN-Aussetzern, 19,5 dBm nicht. Höhere Leistung steht im Verdacht, die Waage zu stören</td><td>Labor-Waage, November 2026</td><td>Der ESP32 liegt um 45° gedreht vorn links im Gehäuse, auf der Seite gegenüber dem HX711. Seine Antenne zeigt nach vorn zur Mitte, frei von Metall und Kupferband, etwa 140 mm vom HX711.</td></tr>
+<tr><td>ESP32 und ESP32-S3 werden beide unterstützt, der S3 ist länger und hat zwei USB-Buchsen</td><td>Firmware, Pin-Tabelle</td><td>Aufnahme für 55 und 63 mm Länge, Steckermulde links in der Gehäusewand, breit genug für beide Buchsen. Das Kabel lässt sich von außen an- und abstecken. Flashen geht ohne Öffnen.</td></tr>
+<tr><td>Optionaler Piezo direkt an GPIO und GND, Tara per TTP223 am 3-V-Pin</td><td>Firmware 4.x</td><td>Zwei Halter neben dem ESP32: Ein Plättchen mit Ø 20 steht hochkant an der linken Wand mit Schlitzen in der Wand, eines mit Ø 27 liegt flach in einer Bodenmulde mit Schlitzen im Boden. Tara-Feld hinter 1 mm Wand in der Konsole.</td></tr>
+<tr><td>Werks-Tags von Bambu und Anycubic werden gelesen</td><td>Firmware 4.4</td><td>Das NFC-Feld muss dort liegen, wo diese Tags an der Spule sitzen. Lage noch an echten Spulen messen.</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="band top"><div class="wrap grid2">
+<div>
+<h2>Draufsicht</h2>
+<svg viewBox="-80 0 540 445" role="img" aria-label="Draufsicht: hinten rechts der HX711 am festen Zellenende, vorn PN532 und der um 45 Grad gedrehte ESP32, links außen zwei Clips, die das USB-Kabel nach hinten führen, vorn die Konsole mit Display-Walze und Tara-Feld">
+<rect x="148" y="340" width="143" height="74" rx="6" fill="var(--shell)"/>
+<circle cx="220" cy="200" r="153" fill="var(--bg)" stroke="var(--shell)" stroke-width="4"/>
+<path d="M92 126 H203 M237 126 H348" stroke="var(--acc)" stroke-width="4"/>
+<rect x="209" y="74" width="22" height="136" rx="3" fill="url(#gMetal)"/>
+<rect x="203" y="70" width="34" height="38" fill="var(--shell)"/>
+<rect x="203" y="178" width="34" height="34" fill="var(--acc)"/>
+<rect x="252" y="72" width="58" height="34" rx="3" fill="#1d7a3a"/>
+<path d="M237 89 H252" stroke="var(--acc)" stroke-width="3"/>
+<g fill="var(--bg)"><circle cx="220" cy="80" r="3.5"/><rect x="216.5" y="88" width="7" height="15" rx="3.5"/><circle cx="220" cy="204" r="3.5"/><rect x="216.5" y="182" width="7" height="15" rx="3.5"/></g>
+<path d="M310 104 C352 140 352 195 300 195 L150 195 Q134 195 132 228" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="183.5" y="253" width="73" height="70" rx="4" fill="#1f4fae"/>
+<rect x="194.5" y="264" width="51" height="48" rx="3" fill="none" stroke="#9fb7ee" stroke-width="2"/>
+<circle cx="104" cy="196" r="15" fill="none" stroke="#c43c3c" stroke-width="2" stroke-dasharray="4 3"/>
+<g transform="translate(75 187) scale(-1 1) rotate(-5)"><rect x="-3" y="-17" width="6" height="34" rx="2" fill="#c43c3c"/><g fill="var(--field)"><rect x="5" y="-11" width="7" height="4"/><rect x="5" y="-2" width="7" height="4"/><rect x="5" y="7" width="7" height="4"/></g></g>
+<g transform="translate(126 268) scale(-1 1) rotate(-45)"><rect x="-47" y="-24" width="94" height="48" rx="3" fill="#16181b" stroke="#555"/><rect x="-47" y="-24" width="16" height="48" fill="#3a3f47"/><rect x="57" y="-13" width="30" height="26" fill="var(--field)"/><rect x="45" y="-8" width="12" height="16" rx="4" fill="#0a0b0c" stroke="var(--metal2)"/></g>
+<path d="M88 230 Q66 206 60.5 172 A162 162 0 0 1 139 60" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+<g fill="none" stroke="var(--acc)" stroke-width="3"><circle cx="64" cy="158" r="7"/><circle cx="116" cy="76" r="7"/></g>
+<rect x="154" y="380" width="90" height="8" fill="var(--shell2)"/>
+<rect x="160" y="357" width="78" height="54" rx="8" fill="var(--shellhi)"/>
+<rect x="173" y="374" width="52" height="22" rx="2" fill="#0a0b0c"/>
+<circle cx="266" cy="390" r="12" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+<circle cx="220" cy="200" r="170" fill="none" stroke="var(--mut)" stroke-dasharray="6 6"/>
+<g font-size="13">
+<text x="281" y="93" text-anchor="middle" style="fill:#e8eaed">HX711</text>
+<text x="220" y="292" text-anchor="middle" style="fill:#e8eaed">PN532</text>
+<text x="126" y="272" text-anchor="middle" style="fill:#e8eaed">ESP32</text>
+<text x="220" y="62" text-anchor="middle" class="sm">fest</text>
+<text x="244" y="186" style="fill:var(--acc)">Träger</text>
+<text x="262" y="142" class="sm">Schirmwand</text>
+<text x="46" y="186" text-anchor="end" class="sm">Piezo Ø 20, Wand</text><text x="46" y="203" text-anchor="end" class="sm">Ø 27, Boden</text>
+<text x="262" y="226" class="sm">4 Leitungen</text>
+<text x="196" y="96" text-anchor="end" class="sm">Loch + Langloch</text>
+<text x="46" y="112" text-anchor="end">USB-Kabel</text><text x="46" y="129" text-anchor="end" class="sm">2 Clips</text>
+<text x="199" y="434" text-anchor="middle" class="sm">Display</text><text x="266" y="434" text-anchor="middle" class="sm">Tara</text>
+</g>
+</svg>
+<p class="note">Vorn ist unten. Gestrichelter Kreis: Umriss des Tellers.</p>
+</div>
+<div>
+<h2>Sieben Entscheidungen</h2>
+<ol class="why">
+<li><strong>Zelle längs, festes Ende hinten</strong>Das Kabel tritt am festen Ende aus und bewegt sich beim Wiegen nicht. Das freie Ende liegt genau unter der Tellermitte. Sockel und Träger haben je ein festes Loch und ein Langloch, damit Balken mit unterschiedlichem Lochabstand passen.</li>
+<li><strong>HX711 in eigener Kammer</strong>Er sitzt rechts direkt neben dem Kabelaustritt. Das Zellenkabel wird auf unter 5 cm gekürzt. Eine Querwand mit Kupferband auf GND trennt die Kammer ab. Ein Stützkondensator sitzt direkt am HX711.</li>
+<li><strong>Nur vier Leitungen nach vorn</strong>VCC, GND, DOUT und SCK laufen verdrillt in einem Bodenkanal: an der rechten Wand nach vorn, dann quer unter dem freien Ende der Zelle hindurch nach links zum ESP32, etwa 17 cm. Die Querung liegt im rechten Winkel, 10 mm unter dem Balken und vor den Messstreifen.</li>
+<li><strong>USB-Kabel steckbar, schräg nach hinten</strong>Der ESP32 liegt um 45° gedreht vorn links, mit USB-Kabel und Piezo auf der Seite gegenüber dem HX711. Der Stecker sitzt in einer Mulde in der Wand, deren Fläche quer zum Stecker steht. Die Buchse liegt höchstens 2 mm dahinter, damit jeder Stecker ganz einrastet, und ein Anschlag hinter der Platine nimmt den Steckdruck auf. Zwei Clips an der linken Außenwand halten das Kabel, wenn es ganz nach hinten laufen soll.</li>
+<li><strong>PN532 fest im Gehäuse</strong>Er wird nicht mitgewogen, seine sechs Leitungen zum ESP32 sind kurz und bleiben vorn. Metallschrauben und Gewindeeinsätze halten 10 mm Abstand zur Antenne.</li>
+<li><strong>Zwei Anschläge</strong>Ein Block unter dem freien Zellenende stoppt nach 1 mm Weg. Der 3-mm-Spalt zwischen Teller und Deckel fängt Kippen ab.</li>
+<li><strong>Kleine Konsole als eigenes Teil</strong>Sie trägt nur noch die Walze und das Tara-Feld und wird angeschraubt. Der ESP32 ist ins Gehäuse gewandert. So passt jedes Teil auf ein 220er Bett, und die Konsole lässt sich später ändern, ohne den Messteil neu zu drucken.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div>
+<h2>Schwenkbares Display als Walze</h2>
+<svg viewBox="0 0 440 160" role="img" aria-label="Display-Walze in drei Stellungen: 15, 45 und 75 Grad">
+<defs><g id="w"><circle r="42" fill="var(--shellhi)" stroke="var(--shell2)" stroke-width="3"/><rect x="-29" y="-39" width="58" height="9" rx="2" fill="#0a0b0c"/><circle r="4" fill="var(--shell2)"/></g></defs>
+<path d="M10 116 H430" stroke="var(--shell)" stroke-width="6"/>
+<use href="#w" transform="translate(75 70) rotate(15)"/><use href="#w" transform="translate(220 70) rotate(45)"/><use href="#w" transform="translate(365 70) rotate(75)"/>
+<g text-anchor="middle" class="sm"><text x="75" y="145">15°, Blick von oben</text><text x="220" y="145">45°</text><text x="365" y="145">75°, Blick von vorn</text></g>
+</svg>
+<p>Das OLED sitzt in einer liegenden Walze, 32 mm dick und 46 mm breit. Sie liegt direkt vor dem Gehäuse und ragt zur Hälfte unter den Tellerrand, mit 1 mm Luft nach oben. Die Anzeige selbst beginnt 6 mm vor der Tellerkante und bleibt von oben sichtbar.</p>
+</div>
+<div>
+<ol class="why">
+<li><strong>Drehen mit dem Daumen</strong>Zwei Achsstummel rasten in die Wangen der Konsole. Eine gedruckte Federzunge greift in Kerben, die Walze hält alle 15°.</li>
+<li><strong>Kabel durch die hohle Achse</strong>Vier Adern Silikonlitze mit einer Schlaufe in der Konsole. Die Leitung zum ESP32 bleibt unter 12 cm.</li>
+<li><strong>Tara-Feld bleibt fest</strong>Es sitzt neben der Walze. Ein Tipp darauf verstellt das Display nicht.</li>
+<li><strong>Verworfen: Klappdisplay am Scharnier</strong>Es braucht Platz nach oben, das Kabel liegt offen und knickt immer an derselben Stelle.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band top"><div class="wrap grid2">
+<div>
+<h2>Teller mit NFC-Symbol und Schriftzug</h2>
+<svg viewBox="0 0 300 300" style="max-width:340px" role="img" aria-label="Telleroberseite: NFC-Symbol vorn über dem Leser, Schriftzug FilaMan hinten, zwei versenkte Schrauben in der Mitte">
+<circle cx="150" cy="150" r="140" fill="var(--shell)"/>
+<circle cx="150" cy="150" r="128" fill="none" stroke="var(--shellhi)" stroke-width="2"/>
+<text x="150" y="88" text-anchor="middle" style="font:700 30px 'Space Grotesk',sans-serif;fill:#eceef0">FilaMan</text>
+<g fill="var(--shell2)"><circle cx="150" cy="140" r="6"/><circle cx="150" cy="161" r="6"/></g>
+<g transform="translate(0 -4)"><rect x="122" y="199" width="56" height="56" rx="12" fill="none" stroke="var(--acc)" stroke-width="3"/>
+<g fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round"><path d="M139 236 a6 6 0 0 0 0 -18"/><path d="M148 242 a16 16 0 0 0 0 -30"/><path d="M157 248 a26 26 0 0 0 0 -42"/></g></g>
+</svg>
+<p>Das NFC-Symbol liegt genau über dem PN532, vorn auf der Mittellinie und 52 mm von der Tellermitte. Der Schriftzug steht gegenüber. Der Teller ist an der Zelle verschraubt und kann sich nicht verdrehen, das Symbol stimmt also immer.</p>
+<p>Der Teller wird mit der Oberseite nach unten gedruckt. Symbol und Schrift liegen deshalb in den ersten zwei Schichten. Mit Farbwechsel werden sie glatt und bündig, ohne Farbwechsel bleiben sie als 0,4 mm tiefe Prägung sichtbar.</p>
+</div>
+<div>
+<h2>Befestigung ohne Kleber</h2>
+<table class="stack">
+<thead><tr><th>Bauteil</th><th>Halt</th><th>Grund</th></tr></thead>
+<tbody>
+<tr><td>OLED</td><td>Liegt in einer Tasche mit 0,5 mm Luft ringsum. Von hinten drückt eine kleine Kunststoffschiene quer auf die Ränder der Platine. Zwei M3-Schrauben in Einschmelzhülsen halten sie, die Hülsen sitzen in erhöhten Domen links und rechts neben der Platine.</td><td>Die Schiene gleicht Maßabweichungen der Platinen aus. Die winzigen Löcher des Displays werden nicht gebraucht, das Glas bleibt ohne Druck.</td></tr>
+<tr><td>Walze</td><td>Die Rückseite der Walze ist ein Deckel zum Aufrasten. Zwei Achsstummel rasten von oben in die Wangen der Konsole, eine Federzunge hält die Neigung.</td><td>Ohne Werkzeug herausnehmbar.</td></tr>
+<tr><td>TTP223</td><td>Tasche unter der 1 mm dicken Wand. Ein Federfinger am Konsolenboden drückt ihn an.</td><td>Die Sensorfläche muss satt anliegen, sonst reagiert sie ungleichmäßig.</td></tr>
+<tr><td>ESP32</td><td>Liegt auf zwei Leisten. Vorn der Anschlag an der Steckermulde, hinten ein Steckklotz in zwei Rastpositionen für 55 und 63 mm, darüber ein Schnapphaken.</td><td>Die Boards haben keine brauchbaren Löcher. Die Anschläge nehmen Zug und Druck des USB-Steckers auf.</td></tr>
+<tr><td>HX711</td><td>Wird in zwei Nutleisten geschoben, ein Schnapphaken sichert das Ende.</td><td>Viele HX711-Platinen haben keine Löcher.</td></tr>
+<tr><td>PN532</td><td>Vier gedruckte Zapfen durch seine Ecklöcher, darunter Distanzhülsen für die Höhe, darüber gedruckte Klemmkappen.</td><td>Kein Metall an der Antenne, Höhe bleibt änderbar.</td></tr>
+<tr><td>Wägezelle</td><td>Hinten zwei Schrauben von unten durch den Boden, vorn zwei von oben durch den Teller. Je ein Loch und ein Langloch.</td><td>Einzige Stelle mit Kraft, deshalb Schrauben direkt in die Gewinde der Zelle. Deren Größe gibt der Balken vor, meist M4 und M5.</td></tr>
+<tr><td>Piezo</td><td>Zwei Halter, beide am Rand geklemmt. Ø 20: hochkant in einer Tasche an der linken Wand, drei Schlitze oben in der Wand, das USB-Kabel läuft darunter. Ø 27: flach in einer Mulde im Boden direkt daneben, Schlitze im Boden.</td><td>Er muss in der Mitte frei schwingen. Hochkant passt nur Ø 20, weil innen 25 mm Höhe frei sind. Unter dem Boden bleiben durch die Füße 3 mm Luft für den Schall des großen Plättchens.</td></tr>
+<tr><td>Deckel, Konsole</td><td>Deckel mit vier M3 in Gewindeeinsätzen, Konsole mit zwei M3 am Gehäuse, Konsolenboden mit Rastnasen.</td><td>Alles lässt sich wieder öffnen.</td></tr>
+</tbody>
+</table>
+<p class="note">Alle Schrauben am Gehäuse sind M3 in Einschmelzhülsen. Einzige Ausnahme sind die Schrauben der Wägezelle.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div>
+<h2>Feste Kabelwege für jeden Nachbau</h2>
+<p>Jede Leitung bekommt einen eigenen Kanal im Boden. Wer die Waage nachbaut, kann die Kabel nur auf diesem Weg und nur in dieser Länge verlegen. So herrschen in jedem Gerät die gleichen Bedingungen.</p>
+<ol class="why">
+<li><strong>Haltenasen alle 30 mm</strong>Die Leitungen werden von oben eingedrückt und bleiben liegen, auch wenn der Deckel offen ist.</li>
+<li><strong>Länge steht am Kanal</strong>Die Soll-Länge ist neben jedem Kanal eingeprägt und steht in der Anleitung. Es bleibt kein Platz für Schlaufen.</li>
+<li><strong>Keine Kreuzung</strong>Kein Kanal kreuzt einen anderen oder läuft am PN532 vorbei. Nur die Leitung vom HX711 quert die Zelle, einmal und im rechten Winkel.</li>
+</ol>
+</div>
+<div>
+<table class="stack">
+<thead><tr><th>Leitung</th><th>Weg</th><th>Länge</th></tr></thead>
+<tbody>
+<tr><td>Zelle → HX711, 4 Adern</td><td>Kamm mit vier Schlitzen vom Kabelaustritt zum HX711, Aderfarben eingeprägt</td><td>unter 5 cm</td></tr>
+<tr><td>HX711 → ESP32, 4 Adern</td><td>Bodenkanal an der rechten Wand nach vorn, dann quer unter dem freien Zellenende nach links</td><td>etwa 17 cm</td></tr>
+<tr><td>PN532 → ESP32, 6 Adern</td><td>Kanal vorn zwischen beiden Platinen, an der Antenne vorbei</td><td>etwa 6 cm</td></tr>
+<tr><td>OLED und Tara → ESP32</td><td>Kanal durch das Kabelfenster in die Konsole, dann durch die hohle Achse</td><td>unter 12 cm</td></tr>
+<tr><td>Piezo → ESP32, 2 Adern</td><td>Kurzer Kanal an der linken Wand</td><td>etwa 5 cm</td></tr>
+</tbody>
+</table>
+<p class="note">Längen aus der Skizze abgelesen, sie werden im CAD festgelegt.</p>
+</div>
+</div></section>
+
+<section class="band top"><div class="wrap grid2">
+<div>
+<h2>Druckteile</h2>
+<ol class="why">
+<li><strong>Bodenschale</strong>Mit Sockel für die Zelle, Anschlag, HX711-Kammer und Hülsen für den PN532. PETG, ohne Stützen.</li>
+<li><strong>Deckel und Teller</strong>Beide kopfüber gedruckt. Der Teller hat Rippen, das NFC-Symbol und den Schriftzug FilaMan.</li>
+<li><strong>Konsole und Walze</strong>Konsole als Schale mit Boden, Walze aus Körper, Klemmschiene und Rückdeckel zum Aufrasten.</li>
+<li><strong>Füße</strong>Aus TPU zum Einstecken.</li>
+</ol>
+</div>
+<div>
+<h2>Noch offen</h2>
+<p>Ob die Querung der HX711-Leitung unter der Zelle stört, ist nicht gemessen. Ich halte sie für unkritisch, weil sie kurz ist, im rechten Winkel liegt und Abstand zu den Messstreifen hat.</p>
+<p>Das große Plättchen am Boden dürfte leiser klingen als das kleine an der Wand, weil der Schall gegen die Tischplatte geht. Ob das stört, zeigt erst ein Druck.</p>
+<p>Die Länge des Langlochs richtet sich nach den Balken, die es zu kaufen gibt. Startwert sind Lochabstände von 12 bis 20 mm.</p>
+<p>Ob der Abstand von rund 120 mm die Streuung durch NFC wirklich beseitigt, ist nicht gemessen. Ich empfehle einen Probeaufbau auf einer Platte, bevor das Gehäuse fertig konstruiert wird.</p>
+<p>Die Lage des NFC-Felds hängt davon ab, wo die Werks-Tags an Bambu- und Anycubic-Spulen sitzen. Das muss an echten Spulen gemessen werden.</p>
+<p>Das Zellenkabel zu kürzen heißt, vier sehr dünne Adern neu anzulöten. Für Nachbauer ist ein HX711 mit Schraubklemmen einfacher.</p>
+</div>
+</div></section>
+
+</body>
+</html>
