@@ -2,3 +2,4 @@
 .~*.lock
 *.bak
 .bench/
+AUFTRAG_*.md

@@ -33,7 +33,6 @@ Status (see "Open points" in `BUILD_GUIDE.md`): component dimensions come from d
 | `bauteilmasse.md` | Dimensions of the electronic components, measured from the CAD tabs (German). |
 | `cad_bericht.md` | CAD report per working round (German). |
 | `konzept.html` | Design concept page (German). |
-| `AUFTRAG_CAD.md`, `AUFTRAG_DOCU.md` | Task briefs used for the CAD and documentation work (German). |
 
 Note on `stl/`: `stueckliste_cad.md` and `cad_bericht.md` (13.12.2026) state that `stl/` still holds the state of rounds 2/3, does not match the current model and must not be printed, and that no new STLs were exported at that time. `export/` is newer than `stl/` by file date, but the docs do not describe it, so check it against the model before printing.
 
