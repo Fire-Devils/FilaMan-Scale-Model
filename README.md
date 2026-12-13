@@ -20,21 +20,13 @@ Status (see "Open points" in `BUILD_GUIDE.md`): component dimensions come from d
 | Path | Contents |
 |---|---|
 | `filaman_scale_v2.sc` | Main CAD file (SolidCraft format, stored with Git LFS). |
-| `filaman_scale_v2_vor_buzzer.sc`, `filaman_scale_v2_vor_kehlen.sc` | Backups of the model at earlier states (before the buzzer holder / before the fillets). |
 | `export/` | One `.3mf` per printed part (enclosure, lid, plate variants, console, roller parts, feet, ESP clamp and insert, PN532 spacer set, tare slider) plus `filaman_waage_druck.3mf`. |
-| `stl/` | STL files of the printable parts (enclosure base, lid, plate, console, roller, ESP slide blocks, PN532 spacers and caps, TPU feet). See the note below. |
-| `skripte_r4/` | Python and shell scripts used to generate and inspect the model (the paths inside still point to the original working folder). |
-| `review/` | Review screenshots of the model (`r4_*.png` and later rounds) and `befunde_manuel.md`. |
-| `archiv/` | Earlier model state (`filaman_scale_v2_runde3.sc`). |
-| `referenz/` | Reference CAD file `FilaMan_Revamped.sc`. |
 | `BUILD_GUIDE.md` | Parts list, print guide and assembly (English). |
 | `BAUANLEITUNG.md` | Same guide in German. |
 | `stueckliste_cad.md` | Parts list taken from the CAD (German): screws, inserts, printed parts, cable lengths, PN532 spacer set. |
 | `bauteilmasse.md` | Dimensions of the electronic components, measured from the CAD tabs (German). |
-| `cad_bericht.md` | CAD report per working round (German). |
 | `konzept.html` | Design concept page (German). |
 
-Note on `stl/`: `stueckliste_cad.md` and `cad_bericht.md` (13.12.2026) state that `stl/` still holds the state of rounds 2/3, does not match the current model and must not be printed, and that no new STLs were exported at that time. `export/` is newer than `stl/` by file date, but the docs do not describe it, so check it against the model before printing.
 
 ## Getting started
 
@@ -46,7 +38,7 @@ git clone https://github.com/Fire-Devils/FilaMan-Scale-Model.git
 ```
 
 - Open `filaman_scale_v2.sc` in SolidCraft to view or edit the model.
-- Printable parts: see `stl/` and `export/` and the note above. Print orientation, material and quantity for each part are listed in section 2.3 of `BUILD_GUIDE.md`.
+- Printable parts: `export/` holds one `.3mf` per part. Print orientation, material and quantity for each part are listed in section 2.3 of `BUILD_GUIDE.md`.
 - Build instructions: [BUILD_GUIDE.md](BUILD_GUIDE.md) (English), [BAUANLEITUNG.md](BAUANLEITUNG.md) (German).
 
 ## Bill of materials

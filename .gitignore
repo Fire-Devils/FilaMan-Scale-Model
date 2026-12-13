@@ -3,3 +3,10 @@
 *.bak
 .bench/
 AUFTRAG_*.md
+skripte_r4/
+review/
+archiv/
+referenz/
+stl/
+*_vor_*.sc
+cad_bericht.md
