@@ -37,6 +37,28 @@ git lfs install
 git clone https://github.com/Fire-Devils/FilaMan-Scale-Model.git
 ```
 
+### About Git LFS
+
+Git LFS (Large File Storage) keeps large binary files out of the normal Git history. The repository only stores a small pointer file (hash and size); the real file lives on the LFS server and is downloaded on checkout. This keeps clones small, even though the CAD file is about 30 MB and changes often. Which files use LFS is set in `.gitattributes` (here: all `*.sc` files).
+
+If Git LFS is not installed, you only get the pointer file (about 130 bytes, starting with `version https://git-lfs.github.com/spec/v1`). SolidCraft then fails to open it, for example with `expected value at line 1 column 1`. To fix this:
+
+```sh
+# install Git LFS (macOS with Homebrew; see https://git-lfs.com for other systems)
+brew install git-lfs
+git lfs install
+
+# inside the cloned repository: download and check out the real files
+git lfs pull
+
+# check: lists the LFS files ("*" = real file present, "-" = only the pointer)
+git lfs ls-files
+```
+
+If the files were already downloaded but are still pointers, `git lfs checkout` replaces them without downloading again.
+
+### Using the files
+
 - Open `filaman_scale_v2.sc` in SolidCraft to view or edit the model.
 - Printable parts: `export/` holds one `.3mf` per part. Print orientation, material and quantity for each part are listed in section 2.3 of `BUILD_GUIDE.md`.
 - Build instructions: [BUILD_GUIDE.md](BUILD_GUIDE.md) (English), [BAUANLEITUNG.md](BAUANLEITUNG.md) (German).
