@@ -14,8 +14,8 @@ Stand: 13.12.2026, Runde 7 (Summer Ø 12 statt Piezo Ø 27, Körper im Browser g
 | 5 | Linsenkopfschraube | ISO 7380 | M3 × 8 | 2 | Konsole: von **innen** durch die Gehäusewand (X ±30, Z 14), 3,0 mm Wand, 5 mm im Einsatz der Konsole |
 | 6 | Linsenkopfschraube | ISO 7380 | M3 × 8 | 1 | ESP32-Klemmbügel → Dom neben der Wanne (3 mm Bügel, 5 mm im Einsatz) |
 | 7 | Linsenkopfschraube | ISO 7380 | M3 × 6 | 2 | Klemmschiene → Dome im Walzenkörper (unverändert) |
-| 8 | Einschmelzmutter | – | M3 × 4, Loch Ø 4,0, Tiefe 7 | 7 | 4 × Deckel-Dome, 2 × Konsole (waagerecht in den Pfosten der Wangen), 1 × ESP-Dom |
-| 9 | Einschmelzmutter kurz | – | M3 × 3, Loch Ø 4,0, Tiefe 4 | 2 | Dome im Walzenkörper (unverändert) |
+| 8 | Einschmelzmutter | – | M3 × 4, Steckdurchmesser 3,94, Loch Ø 4,24 (`ins_pilot + hole_comp`), Fase 0,4, Tiefe 7 | 7 | 4 × Deckel-Dome, 2 × Konsole (waagerecht in den Pfosten der Wangen), 1 × ESP-Dom |
+| 9 | Einschmelzmutter kurz | – | M3 × 3, Steckdurchmesser 3,94, Loch Ø 4,24, Fase 0,4, Tiefe 4 | 2 | Dome im Walzenkörper (unverändert) |
 | 10 | Kabelbinder | – | 2,5 breit | 2 | Bügel im Boden für PN532- und Piezo-Leitung (Öffnung 4 × 2) |
 
 Entfallen gegenüber Runde 3: Steckklötze, Konsolenboden, M3 × 6 am Konsolenflansch. Am PN532 gibt es weiter kein Metall: die Platine wird nur von gedruckten Zapfen, Hülsen und Kappen gehalten.
@@ -30,7 +30,7 @@ Schraubenlängen M4/M5 hängen von der Gewindetiefe der Wägezelle ab: vor dem K
 | `Deckel` | Deckel (ohne PN532-Niederhalter, liegt 0,2 über den vier Kappen; Runde 6: Tasche 1,0 tief über der PN532-Stiftleiste) | PETG | 1 | Oberseite unten | 180 × 180 × 6,8 |
 | `Teller` (+ `Teller_NFC`, `Teller_Schrift`) | Teller mit 16 Speichen und Durchbrüchen (neu in Runde 4), optional zweifarbig | PETG | 1 | Oberseite unten | 200 × 200 × 12,3 |
 | `Konsole` | Konsole (neu, Boden fest); Rastfeder der Walzenrastung als 45°-Zunge (1,8 mm dick, 10 mm lang, Dehnung 1,2 % im Betrieb / 1,9 % beim Einsetzen), ohne Support druckbar | PLA oder PETG | 1 | Boden unten, ohne Support | 90 × 35 × 28 |
-| `Tara_Schieber` | Schieber mit seitlichen Führungsnuten (Platine wird eingeschoben), 2 Quetschrippen und Einführtrichter, trägt den TTP223 (Platine 11,1 × 14,5 mm, 1,0 mm dick; Nutbreite 1,25 mm = 0,125 mm Spiel je Seite oben/unten, Nuttiefe 0,70 mm am +X-Rand und 0,95 mm am −X-Rand; 1,075 mm Luft zwischen Platine und Wandinnenseite zusätzlich zur 0,9-mm-Wand; keine Federzunge mehr) | PETG | 1 | stehend wie im Export (Boden unten), ohne Support | ca. 15,1 × 31,6 × 15,1 (Konstruktionswerte aus dem Modell: Bounding Box x 15,0, y 31,6, z 15,1) |
+| `Tara_Schieber` | Schieber mit seitlichen Führungsnuten (Platine wird eingeschoben), 2 Quetschrippen und Einführtrichter, trägt den TTP223 (Platine 11,1 × 14,5 mm, 1,0 mm dick; Nutbreite 1,25 mm = 0,125 mm Spiel je Seite oben/unten, Nuttiefe 0,70 mm am +X-Rand und 0,95 mm am −X-Rand; 1,075 mm Luft zwischen Platine und Wandinnenseite zusätzlich zur 0,9-mm-Wand; keine Federzunge mehr) | PETG | 1 | stehend in Einbaulage (wie im Gehäuse, wie im Export), Support für die überstehende Ecke | ca. 15,1 × 31,6 × 15,1 (Konstruktionswerte aus dem Modell: Bounding Box x 15,0, y 31,6, z 15,1) |
 | `ESP_Klemmbuegel63` | Klemmbügel für das ESP32-S3 (25,4 breit): Füße mit Wangen neben den Platinenkanten, zentriert die Platine. **Statt** `ESP_Klemmbuegel` | PETG | 0 oder 1 | auf der Seite (Profil liegt auf dem Bett, Balkenseite unten) | ≈ 41,6 × 16 × 7 |
 | `ESP_Klemmbuegel` | Klemmbügel ESP32 38 Pin (28 breit), Runde 6: Balken 2,4 dick | PETG | 1 | auf der Seite (Profil liegt auf dem Bett) | 41,6 × 5 × 8 |
 | `ESP_Einleger55` | Einlegestück, nur für die 55-mm-Platine | PETG | 0 oder 1 | auf der Seite (Profil liegt auf dem Bett) | 19,6 × 15,5 × 7,8 |

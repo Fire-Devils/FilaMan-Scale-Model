@@ -43,8 +43,8 @@ Die CAD-Werte (`stueckliste_cad.md`, `cad_bericht.md`) sind eingearbeitet. Noch 
 | 5 | Linsenkopfschraube | ISO 7380 | M3 × 8 | 2 | Konsole: von innen durch die Gehäusewand (X ±30, Z 14), 3,0 mm Wand, 5 mm im Einsatz der Konsole |
 | 6 | Linsenkopfschraube | ISO 7380 | M3 × 8 | 1 | ESP32-Klemmbügel → Dom neben der Wanne (3 mm Bügel, 5 mm im Einsatz) |
 | 7 | Linsenkopfschraube | ISO 7380 | M3 × 6 | 2 | Klemmschiene → Dome im Walzenkörper (OLED) |
-| 8 | Einschmelzmutter | – | M3 × 4 (für Loch Ø4,0, Tiefe 7) | 7 | 4 × Gehäuse-Dome für den Deckel, 2 × Konsole (waagerecht in den Pfosten der Wangen), 1 × ESP-Dom |
-| 9 | Einschmelzmutter kurz | – | M3 × 3 (für Loch Ø4,0, Tiefe 4) | 2 | Dome im Walzenkörper |
+| 8 | Einschmelzmutter | – | M3 × 4, Steckdurchmesser 3,94 (Loch Ø 4,24 mit 0,4-mm-Fase, Tiefe 7) | 7 | 4 × Gehäuse-Dome für den Deckel, 2 × Konsole (waagerecht in den Pfosten der Wangen), 1 × ESP-Dom |
+| 9 | Einschmelzmutter kurz | – | M3 × 3, Steckdurchmesser 3,94 (Loch Ø 4,24 mit 0,4-mm-Fase, Tiefe 4) | 2 | Dome im Walzenkörper |
 | 10 | Kabelbinder | – | 2,5 breit | 2 | Bügel im Boden für PN532- und Summer-Leitung (Öffnung 4 × 2) |
 
 Keine Muttern, keine Distanzhülsen aus Metall. Kein Metall näher als 10 mm an der PN532-Platine.
@@ -90,7 +90,9 @@ Die Länge der M4-Schrauben hängt von der Gewindetiefe der Wägezelle ab: vor d
 
 ### 2.3 Teile
 
-Alle Dateien liegen in `export/` (3MF). `filaman_waage_druck.3mf` ist das fertige Orca-Projekt mit allen Teilen auf Platten. Die Dateien `pn_huelsen_oben*`/`pn_huelsen_unten*` sind nur Modellansicht-Stapel und werden nicht gedruckt, gedruckt wird der PN532-Hülsensatz (`pn_satz_*`). Schichthöhe, Wände und Infill sind Empfehlungen (siehe 2.1).
+Alle Dateien liegen in `export/` (3MF). `filaman_waage_druck.3mf` ist das fertige OrcaSlicer-Projekt (Profil Snapmaker U1, 0,4 mm) mit 4 Platten: 1 Kleinteile und Konsole, 2 Gehäuse, 3 Teller zweifarbig (Filament 2 Teller, Filament 1 NFC-Logo und Schrift), 4 Deckel und Walzenteile. Gehäuse, Deckel, Konsole, Walzenkörper und Rückdeckel drucken mit Filament 2, der Rest mit Filament 1. Der Tara-Schieber hat Support (nur auf dem Bett) aktiviert. Die Füße (TPU) und die Variante „M3 direkt“ sind nicht im Projekt. Die Dateien `pn_huelsen_oben*`/`pn_huelsen_unten*` sind nur Modellansicht-Stapel und werden nicht gedruckt, gedruckt wird der PN532-Hülsensatz (`pn_satz_*`). Schichthöhe, Wände und Infill sind Empfehlungen (siehe 2.1).
+
+Zwei Varianten für die M3-Gewinde: Standard sind Einschmelzmuttern (`gehaeuse.3mf`, `konsole.3mf`, `walze_koerper.3mf`, Loch Ø 4,24). Wer ohne Einschmelzmuttern bauen will, druckt stattdessen `gehaeuse_m3direkt.3mf`, `konsole_m3direkt.3mf` und `walze_koerper_m3direkt.3mf` (Kernloch Ø 2,8 im Modell, gedruckt ca. 2,5 mm; die M3-Schrauben schneiden ihr Gewinde direkt ins Plastik, nicht zu fest anziehen). Alle anderen Teile sind in beiden Varianten gleich. Im Modell steuert das der Parameter `ins_d`.
 
 | Datei (`export/`) | Teil | Material | Anzahl | Druckorientierung | Größe in Druckorientierung (B × T × H) |
 |---|---|---|---|---|---|
@@ -99,7 +101,7 @@ Alle Dateien liegen in `export/` (3MF). `filaman_waage_druck.3mf` ist das fertig
 | `teller.3mf` | Teller (einfarbig) | PETG oder PLA | 1 | Oberseite unten | 200 × 200 × 12,3 |
 | `teller_nfc.3mf` + `teller_schrift.3mf` | NFC-Symbol und Schriftzug des Tellers als Inlays (Zweifarbdruck, zusammen mit `teller`) | PETG oder PLA, 2. Farbe | 1 + 1 | Oberseite unten | – |
 | `konsole.3mf` | Konsole (fester Boden, Rastfeder ohne Support) | PETG oder PLA | 1 | Boden unten, ohne Support | 90 × 35 × 28 |
-| `tara_schieber.3mf` | Tara-Schieber mit Führungsnuten und Quetschrippen (der TTP223 wird eingeschoben) | PETG oder PLA | 1 | stehend wie im Export, ohne Support | ca. 15,1 × 31,6 × 15,1 |
+| `tara_schieber.3mf` | Tara-Schieber mit Führungsnuten und Quetschrippen (der TTP223 wird eingeschoben) | PETG oder PLA | 1 | stehend in Einbaulage (wie er im Gehäuse steckt, wie im Export), Support nur für die überstehende Ecke aktivieren (bewährt im Testdruck) | ca. 15,1 × 31,6 × 15,1 |
 | `esp_klemmbuegel63.3mf` | Klemmbügel für das ESP32-S3 (25,4 breit), statt `esp_klemmbuegel` | PETG oder PLA | 0 oder 1 | auf der Seite (Balkenseite unten) | ≈ 41,6 × 16 × 7 |
 | `esp_klemmbuegel.3mf` | Klemmbügel ESP32 38 Pin (28 breit) | PETG oder PLA | 1 | auf der Seite (Profil liegt auf dem Bett) | 41,6 × 5 × 8 |
 | `esp_einleger55.3mf` | Einlegestück, nur für die 55-mm-Platine | PETG oder PLA | 0 oder 1 | auf der Seite (Profil liegt auf dem Bett) | 19,6 × 15,5 × 7,8 |
@@ -124,7 +126,7 @@ Wichtig: Kein Metall (Schrauben, Hülsen) innerhalb 10 mm um die PN532-Platine.
 
 ### 3.1 Schritte
 
-1. **Einschmelzmuttern setzen.** Mit dem Lötkolben gerade und bündig eindrücken: 4 × in die Dome des Gehäuses (für den Deckel), 2 × waagerecht in die Pfosten der Konsolenwangen, 1 × in den ESP-Dom neben der Wanne, 2 × kurze (M3 × 3) in die Dome der Walze. Insgesamt 7 × M3 × 4 (Loch Ø4,0, Tiefe 7) und 2 × M3 × 3 (Loch Ø4,0, Tiefe 4).
+1. **Einschmelzmuttern setzen.** Mit dem Lötkolben gerade und bündig eindrücken: 4 × in die Dome des Gehäuses (für den Deckel), 2 × waagerecht in die Pfosten der Konsolenwangen, 1 × in den ESP-Dom neben der Wanne, 2 × kurze (M3 × 3) in die Dome der Walze. Insgesamt 7 × M3 × 4 (Loch Ø 4,24, Tiefe 7) und 2 × M3 × 3 (Loch Ø 4,24, Tiefe 4). Das Loch ist im Modell um `hole_comp` (0,3 mm) größer als der Steckdurchmesser 3,94, damit es gedruckt etwa 3,94 misst: Die Hülse lässt sich ohne Schmelzen aufstecken, und kein Material quillt hoch. Die Fase nimmt den Rest auf. Ohne Einschmelzmuttern: die `*_m3direkt.3mf`-Dateien drucken (siehe 2.3), die M3-Schrauben gehen dann direkt ins Plastik.
 2. **Wägezelle montieren.** Festes Ende hinten, Kabelaustritt nach hinten. Festes Ende: 2 × M4 × 16 (ISO 4762) von unten durch den Sockel, je eine M4-Scheibe (DIN 433) unter dem Kopf, Köpfe in den Senkungen Ø 8,6 × 4,5. Ein Loch und ein Langloch je Ende (deckt Lochabstand 12–20 mm ab). Das freie Ende liegt genau unter der Tellermitte. Unter dem freien Ende bleibt 1,0 mm Luft zum Anschlag. Die Schraubenlänge an der Zelle prüfen (offener Punkt 1). Das freie Ende wird erst in Schritt 10 mit dem Teller verschraubt.
 3. **Zellenkabel kürzen und löten.** Zellenkabel auf unter 5 cm Weg kürzen (Weg im CAD ≈ 25 mm). Die vier Adern im Kamm zum HX711 führen und anlöten (Farben siehe 3.2).
 4. **HX711 einschieben.** In die zwei Nutleisten rechts neben dem festen Zellenende schieben, bis der Schnapphaken einrastet. Kupferband innen auf die Schirmwand kleben und mit einem Draht an GND des HX711 anschließen (Draht anlöten, oder leitfähiges Klebeband plus Draht).

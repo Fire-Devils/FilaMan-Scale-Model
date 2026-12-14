@@ -43,8 +43,8 @@ The CAD values (`stueckliste_cad.md`, `cad_bericht.md`) are included. Still open
 | 5 | Button head screw | ISO 7380 | M3 × 8 | 2 | Console: from the inside through the enclosure wall (X ±30, Z 14), 3.0 mm wall, 5 mm into the console insert |
 | 6 | Button head screw | ISO 7380 | M3 × 8 | 1 | ESP32 clamp bracket → dome next to the tray (3 mm bracket, 5 mm into the insert) |
 | 7 | Button head screw | ISO 7380 | M3 × 6 | 2 | Clamp rail → domes in the roller body (OLED) |
-| 8 | Heat-set insert | – | M3 × 4 (for hole Ø4.0, depth 7) | 7 | 4 × enclosure domes for the lid, 2 × console (horizontal, in the posts of the cheeks), 1 × ESP dome |
-| 9 | Heat-set insert, short | – | M3 × 3 (for hole Ø4.0, depth 4) | 2 | Domes in the roller body |
+| 8 | Heat-set insert | – | M3 × 4, pilot diameter 3.94 (hole Ø 4.24 with 0.4 mm chamfer, depth 7) | 7 | 4 × enclosure domes for the lid, 2 × console (horizontal, in the posts of the cheeks), 1 × ESP dome |
+| 9 | Heat-set insert, short | – | M3 × 3, pilot diameter 3.94 (hole Ø 4.24 with 0.4 mm chamfer, depth 4) | 2 | Domes in the roller body |
 | 10 | Cable tie | – | 2.5 wide | 2 | Loops in the floor for the PN532 and buzzer wires (opening 4 × 2) |
 
 No nuts, no metal spacers. No metal within 10 mm of the PN532 board.
@@ -90,7 +90,9 @@ The length of the M4 screws depends on the thread depth of the load cell: check 
 
 ### 2.3 Parts
 
-All files are in `export/` (3MF). `filaman_waage_druck.3mf` is the finished Orca project with all parts on plates. The `pn_huelsen_oben*`/`pn_huelsen_unten*` files are model-view stacks only and are not printed; print the PN532 spacer set (`pn_satz_*`) instead. Layer height, walls and infill are recommendations (see 2.1).
+All files are in `export/` (3MF). `filaman_waage_druck.3mf` is the finished OrcaSlicer project (Snapmaker U1 profile, 0.4 mm) with 4 plates: 1 small parts and console, 2 enclosure, 3 two-colour plate (filament 2 plate, filament 1 NFC logo and lettering), 4 lid and roller parts. Enclosure, lid, console, roller body and back cover print with filament 2, everything else with filament 1. The tare slider has support (build plate only) enabled. The feet (TPU) and the "M3 direct" variant are not in the project. The `pn_huelsen_oben*`/`pn_huelsen_unten*` files are model-view stacks only and are not printed; print the PN532 spacer set (`pn_satz_*`) instead. Layer height, walls and infill are recommendations (see 2.1).
+
+Two variants for the M3 threads: the default uses heat-set inserts (`gehaeuse.3mf`, `konsole.3mf`, `walze_koerper.3mf`, hole Ø 4.24). To build without inserts, print `gehaeuse_m3direkt.3mf`, `konsole_m3direkt.3mf` and `walze_koerper_m3direkt.3mf` instead (pilot hole Ø 2.8 in the model, about 2.5 mm printed; the M3 screws cut their thread straight into the plastic, do not overtighten). All other parts are the same in both variants. In the model the parameter `ins_d` controls this.
 
 | File (`export/`) | Part | Material | Qty | Print orientation | Size in print orientation (W × D × H) |
 |---|---|---|---|---|---|
@@ -99,7 +101,7 @@ All files are in `export/` (3MF). `filaman_waage_druck.3mf` is the finished Orca
 | `teller.3mf` | Plate (single colour) | PETG or PLA | 1 | top side down | 200 × 200 × 12.3 |
 | `teller_nfc.3mf` + `teller_schrift.3mf` | NFC symbol and lettering of the plate as inlays (two-colour print, together with `teller`) | PETG or PLA, 2nd colour | 1 + 1 | top side down | – |
 | `konsole.3mf` | Console (solid bottom, detent spring without support) | PETG or PLA | 1 | bottom down, no support | 90 × 35 × 28 |
-| `tara_schieber.3mf` | Tare slider with guide grooves and crush ribs (the TTP223 is slid in) | PETG or PLA | 1 | upright as exported, no supports | approx. 15.1 × 31.6 × 15.1 |
+| `tara_schieber.3mf` | Tare slider with guide grooves and crush ribs (the TTP223 is slid in) | PETG or PLA | 1 | upright in its installed position (as it sits in the enclosure, as exported), enable support for the overhanging corner only (proven in a test print) | approx. 15.1 × 31.6 × 15.1 |
 | `esp_klemmbuegel63.3mf` | Clamp bracket for the ESP32-S3 (25.4 wide), instead of `esp_klemmbuegel` | PETG or PLA | 0 or 1 | on its side (bar side down) | ≈ 41.6 × 16 × 7 |
 | `esp_klemmbuegel.3mf` | Clamp bracket ESP32 38 pin (28 wide) | PETG or PLA | 1 | on its side (profile lies on the bed) | 41.6 × 5 × 8 |
 | `esp_einleger55.3mf` | Insert, only for the 55 mm board | PETG or PLA | 0 or 1 | on its side (profile lies on the bed) | 19.6 × 15.5 × 7.8 |
@@ -124,7 +126,7 @@ Important: no metal (screws, inserts) within 10 mm of the PN532 board.
 
 ### 3.1 Steps
 
-1. **Install heat-set inserts.** Press them in straight and flush with the soldering iron: 4 × into the enclosure domes (for the lid), 2 × horizontally into the posts of the console cheeks, 1 × into the ESP dome next to the tray, 2 × short (M3 × 3) into the roller domes. In total 7 × M3 × 4 (hole Ø4.0, depth 7) and 2 × M3 × 3 (hole Ø4.0, depth 4).
+1. **Install heat-set inserts.** Press them in straight and flush with the soldering iron: 4 × into the enclosure domes (for the lid), 2 × horizontally into the posts of the console cheeks, 1 × into the ESP dome next to the tray, 2 × short (M3 × 3) into the roller domes. In total 7 × M3 × 4 (hole Ø 4.24, depth 7) and 2 × M3 × 3 (hole Ø 4.24, depth 4). In the model the hole is `hole_comp` (0.3 mm) larger than the 3.94 pilot diameter so that it prints at about 3.94: the insert sits on the hole without melting and no material bulges up. The chamfer takes the rest. Without inserts: print the `*_m3direkt.3mf` files (see 2.3); the M3 screws then go straight into the plastic.
 2. **Mount the load cell.** Fixed end at the rear, cable exit to the rear. Fixed end: 2 × M4 × 16 (ISO 4762) from below through the base, one M4 washer (DIN 433) under each head, heads in the counterbores Ø 8.6 × 4.5. Each end has one hole and one slot (covers hole spacing 12–20 mm). The free end sits exactly below the plate centre. Leave 1.0 mm of air between the free end and the stop below it. Check the screw length on the cell (open point 1). The free end is screwed to the plate in step 10.
 3. **Shorten and solder the cell cable.** Shorten the cell cable to under 5 cm of path (path in CAD ≈ 25 mm). Lead the four cores through the comb to the HX711 and solder them (colours see 3.2).
 4. **Slide in the HX711.** Push it into the two groove rails right next to the fixed cell end until the snap hook latches. Stick copper tape on the inside of the shield wall and connect it with a wire to the GND of the HX711 (solder a wire, or use conductive-adhesive tape plus a wire).

@@ -11,7 +11,7 @@
 - 0.96" SSD1306 OLED in a rotating roller at the plate edge, with detents every 15 degrees.
 - Optional TTP223 touch sensor for tare and optional buzzer.
 - Optional two-colour plate (NFC symbol and "FilaMan" lettering as separate bodies).
-- Printed in PETG or PLA (roller and tare slider preferably PETG because of their spring tongues; feet in TPU 95A) with a 0.4 mm nozzle, no supports. No metal within 10 mm of the PN532.
+- Printed in PETG or PLA (roller and tare slider preferably PETG because of their spring tongues; feet in TPU 95A) with a 0.4 mm nozzle, no supports (except the overhanging corner of the tare slider). No metal within 10 mm of the PN532.
 
 ## Repository layout
 
