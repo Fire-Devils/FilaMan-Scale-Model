@@ -9,11 +9,9 @@
 - NFC symbol on the plate sits directly above the PN532. The PN532 is fixed in the enclosure (not weighed) and its height above the tag is adjustable with printed spacers (about 15 mm by default).
 - Supports the classic ESP32 DevKit (55 x 28 mm) and the ESP32-S3 DevKitC-1 (63 x 28 mm). The USB cable is plugged in from outside at a connector recess.
 - 0.96" SSD1306 OLED in a rotating roller at the plate edge, with detents every 15 degrees.
-- Optional TTP223 touch sensor for tare and optional piezo/buzzer.
+- Optional TTP223 touch sensor for tare and optional buzzer.
 - Optional two-colour plate (NFC symbol and "FilaMan" lettering as separate bodies).
-- Printed in PETG (feet in TPU 95A) with a 0.4 mm nozzle, no supports. No metal within 10 mm of the PN532.
-
-Status (see "Open points" in `BUILD_GUIDE.md`): component dimensions come from datasheets and CAD tabs and are not compared with real parts; the snap fits of the roller and its 15 degree detent are untested; the cable lengths are calculated from the CAD, not checked on a print.
+- Printed in PETG or PLA (roller and tare slider preferably PETG because of their spring tongues; feet in TPU 95A) with a 0.4 mm nozzle, no supports. No metal within 10 mm of the PN532.
 
 ## Repository layout
 
@@ -67,7 +65,7 @@ If the files were already downloaded but are still pointers, `git lfs checkout` 
 
 Summary (full tables with positions and locations in [BUILD_GUIDE.md](BUILD_GUIDE.md) and [stueckliste_cad.md](stueckliste_cad.md)):
 
-- Electronics: ESP32 DevKit or ESP32-S3 DevKitC-1, 5 kg load cell (beam 80 x 12.7 x 12.7 mm), HX711 module, PN532 NFC V3 (DIP switches to I2C), 0.96" SSD1306 OLED (I2C), optional TTP223 and piezo, 100 nF and 10 uF decoupling capacitors, USB cable.
+- Electronics: ESP32 DevKit or ESP32-S3 DevKitC-1, 5 kg load cell (beam 80 x 12.7 x 12.7 mm), HX711 module, PN532 NFC V3 (DIP switches to I2C), 0.96" SSD1306 OLED (I2C), optional TTP223 and piezo, USB cable.
 - Fasteners: M4 x 16 screws for the load cell (length depends on the thread depth of your cell, check before buying), M3 countersunk and button head screws, M3 heat-set inserts. No nuts, no metal spacers.
 - Consumables: PETG, TPU 95A for the four feet, optional second PETG colour, copper tape, thin silicone wire, 500 g calibration weight.
 
@@ -75,4 +73,4 @@ The two documents differ in details (for example M5 versus M4 for the plate scre
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution, NonCommercial, ShareAlike), see [LICENSE](LICENSE). You may build, share and adapt the model for non-commercial purposes. Commercial use requires written permission.
