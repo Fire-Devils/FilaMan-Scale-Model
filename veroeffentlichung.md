@@ -70,6 +70,7 @@ The FilaMan Scale is a compact spool scale for the FilaMan filament management s
 | gehaeuse (enclosure) | 1 | or `gehaeuse_m3direkt` |
 | deckel (lid) | 1 | |
 | teller (plate) | 1 | one file with plate, NFC symbol and lettering as 3 parts – give the inlays a 2nd colour for two colours |
+| teller_unterleger_2mm / teller_unterleger_3mm (plate spacers) | 1 each | go between the load cell and the plate |
 | konsole (console) | 1 | or `konsole_m3direkt` |
 | walze_koerper / walze_rueckdeckel / walze_klemmschiene (display roller) | 1 each | body also as `m3direkt` |
 | tara_schieber (tare slider) | 1 | optional |

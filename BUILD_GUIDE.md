@@ -99,7 +99,9 @@ Two variants for the M3 threads: the default uses heat-set inserts (`gehaeuse.3m
 |---|---|---|---|---|---|
 | `gehaeuse.3mf` | Enclosure base | PETG or PLA | 1 | floor down | 180 × 180 × 28 |
 | `deckel.3mf` | Lid | PETG or PLA | 1 | top side down | 180 × 180 × 6.8 |
-| `teller.3mf` | Plate with NFC symbol and lettering (one object, 3 parts; for two colours give the inlays the 2nd colour) | PETG or PLA | 1 | top side down | 200 × 200 × 17.3 |
+| `teller.3mf` | Plate with NFC symbol and lettering (one object, 3 parts; for two colours give the inlays the 2nd colour) | PETG or PLA | 1 | top side down | 200 × 200 × 12.3 |
+| `teller_unterleger_2mm.3mf` | Plate spacer 2 mm (sits on the free end of the load cell, under the 3 mm spacer) | PETG or PLA | 1 | flat | 16.1 × 29 × 2 |
+| `teller_unterleger_3mm.3mf` | Plate spacer 3 mm (between the 2 mm spacer and the plate) | PETG or PLA | 1 | flat | 16.1 × 29 × 3 |
 | `konsole.3mf` | Console (solid bottom, detent spring without support) | PETG or PLA | 1 | bottom down, no support | 90 × 35 × 28 |
 | `tara_schieber.3mf` | Tare slider with guide grooves and crush ribs (the TTP223 is slid in) | PETG or PLA | 1 | upright in its installed position (as it sits in the enclosure, as exported), enable support for the overhanging corner only (proven in a test print) | approx. 15.1 × 31.6 × 15.1 |
 | `esp_klemmbuegel63.3mf` | Clamp bracket for the ESP32-S3 (25.4 wide), instead of `esp_klemmbuegel` | PETG or PLA | 0 or 1 | on its side (bar side down) | ≈ 41.6 × 16 × 7 |

@@ -99,7 +99,9 @@ Zwei Varianten für die M3-Gewinde: Standard sind Einschmelzmuttern (`gehaeuse.3
 |---|---|---|---|---|---|
 | `gehaeuse.3mf` | Gehäuse-Unterteil | PETG oder PLA | 1 | Boden unten | 180 × 180 × 28 |
 | `deckel.3mf` | Deckel | PETG oder PLA | 1 | Oberseite unten | 180 × 180 × 6,8 |
-| `teller.3mf` | Teller mit NFC-Symbol und Schriftzug (ein Objekt, 3 Teile; für Zweifarbdruck den Inlays die 2. Farbe geben) | PETG oder PLA | 1 | Oberseite unten | 200 × 200 × 17,3 |
+| `teller.3mf` | Teller mit NFC-Symbol und Schriftzug (ein Objekt, 3 Teile; für Zweifarbdruck den Inlays die 2. Farbe geben) | PETG oder PLA | 1 | Oberseite unten | 200 × 200 × 12,3 |
+| `teller_unterleger_2mm.3mf` | Teller-Unterleger 2 mm (liegt auf dem freien Zellenende, unter dem 3-mm-Unterleger) | PETG oder PLA | 1 | flach | 16,1 × 29 × 2 |
+| `teller_unterleger_3mm.3mf` | Teller-Unterleger 3 mm (zwischen 2-mm-Unterleger und Teller) | PETG oder PLA | 1 | flach | 16,1 × 29 × 3 |
 | `konsole.3mf` | Konsole (fester Boden, Rastfeder ohne Support) | PETG oder PLA | 1 | Boden unten, ohne Support | 90 × 35 × 28 |
 | `tara_schieber.3mf` | Tara-Schieber mit Führungsnuten und Quetschrippen (der TTP223 wird eingeschoben) | PETG oder PLA | 1 | stehend in Einbaulage (wie er im Gehäuse steckt, wie im Export), Support nur für die überstehende Ecke aktivieren (bewährt im Testdruck) | ca. 15,1 × 31,6 × 15,1 |
 | `esp_klemmbuegel63.3mf` | Klemmbügel für das ESP32-S3 (25,4 breit), statt `esp_klemmbuegel` | PETG oder PLA | 0 oder 1 | auf der Seite (Balkenseite unten) | ≈ 41,6 × 16 × 7 |
