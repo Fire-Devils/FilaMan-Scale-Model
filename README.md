@@ -27,7 +27,7 @@ The website has the illustrated version of this project ([German version](https:
 - Optional TTP223 touch sensor for tare and optional buzzer.
 - The plate rests on two separately printed spacers (2 mm and 3 mm) on the load cell.
 - Optional two-colour plate (NFC symbol and "FilaMan" lettering as separate bodies).
-- Printed in PETG or PLA (console preferably PETG because of its spring tongue; feet in TPU 95A) with a 0.4 mm nozzle, no supports (except the overhanging corner of the tare slider). No metal within 10 mm of the PN532.
+- Printed in PETG or PLA (console preferably PETG because of its spring tongue; feet in TPU 95A) with a 0.4 mm nozzle, no supports (except the overhanging corner of the tare slider and one corner of the cable slot in the console). No metal within 10 mm of the PN532.
 
 ## Repository layout
 
@@ -55,7 +55,7 @@ git clone https://github.com/Fire-Devils/FilaMan-Scale-Model.git
 
 ### About Git LFS
 
-Git LFS (Large File Storage) keeps large binary files out of the normal Git history. The repository only stores a small pointer file (hash and size); the real file lives on the LFS server and is downloaded on checkout. This keeps clones small, even though the CAD file is about 30 MB and changes often. Which files use LFS is set in `.gitattributes` (here: all `*.sc` files).
+Git LFS (Large File Storage) keeps large binary files out of the normal Git history. The repository only stores a small pointer file (hash and size); the real file lives on the LFS server and is downloaded on checkout. This keeps clones small, even though the CAD file is about 140 MB and changes often. Which files use LFS is set in `.gitattributes` (here: all `*.sc` files).
 
 If Git LFS is not installed, you only get the pointer file (about 130 bytes, starting with `version https://git-lfs.github.com/spec/v1`). SolidCraft then fails to open it, for example with `expected value at line 1 column 1`. To fix this:
 
@@ -86,8 +86,6 @@ Summary (full tables with positions and locations in [BUILD_GUIDE.md](BUILD_GUID
 - Electronics: ESP32 DevKit or ESP32-S3 DevKitC-1, 5 kg load cell (beam 80 x 12.7 x 12.7 mm), HX711 module, PN532 NFC V3 (DIP switches to I2C), 0.96" SSD1306 OLED (I2C), optional TTP223 and piezo, USB cable.
 - Fasteners: M4 x 16 screws for the fixed end of the load cell, M4 x 20 for the plate (length depends on the thread depth of your cell, check before buying), M3 countersunk and button head screws, M3 heat-set inserts. No nuts, no metal spacers.
 - Consumables: PETG, TPU 95A for the four feet, optional second PETG colour, copper tape, thin silicone wire, 500 g calibration weight.
-
-If the two documents differ, `BUILD_GUIDE.md` applies: it already includes the plate raised by 5 mm on 15.12.2026 (plate screws M4 x 20), while `stueckliste_cad.md` still lists M4 x 16.
 
 ## License
 
