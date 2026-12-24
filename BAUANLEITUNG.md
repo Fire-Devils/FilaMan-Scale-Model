@@ -72,8 +72,8 @@ Die Länge der M4-Schrauben hängt von der Gewindetiefe der Wägezelle ab: vor d
 
 - Düse 0,4 mm. Extrusionsbreite ca. 0,45 mm.
 - Gehäuse, Teller, Konsole, Walze: PETG oder PLA. Füße: TPU (95A empfohlen).
-- Konsole mit dem Boden unten und ohne Support drucken (die Rastfeder in der +X-Wange ist eine 45°-Zunge, alle Überhänge höchstens 45°). PLA ist für die Rastfeder ausgelegt (Dehnung 1,2 % im Betrieb, 1,9 % beim Einsetzen der Walze); PETG ist trotzdem die sicherere Wahl, wenn die Walze oft ein- und ausgebaut wird. Walzenkörper und Tara-Schieber nach Möglichkeit ebenfalls in PETG. Die neuen Rückdeckel-Haken (Dehnung ca. 0,5–0,6 %) sind auch für PLA ausgelegt.
-- Keine Stützen. Größte Brücke 17 mm (Konsole).
+- Konsole mit dem Boden unten drucken, Support nur unter der hinteren Ecke des Kabelschlitzes (im Orca-Projekt als Stütz-Erzwinger eingestellt) (die Rastfeder in der +X-Wange ist eine 45°-Zunge, alle Überhänge höchstens 45°). PLA ist für die Rastfeder ausgelegt (Dehnung 1,2 % im Betrieb, 1,9 % beim Einsetzen der Walze); PETG ist trotzdem die sicherere Wahl, wenn die Walze oft ein- und ausgebaut wird. Walzenkörper und Tara-Schieber nach Möglichkeit ebenfalls in PETG. Die neuen Rückdeckel-Haken (Dehnung ca. 0,5–0,6 %) sind auch für PLA ausgelegt.
+- Keine Stützen außer an der Schlitzecke der Konsole und der überstehenden Ecke des Tara-Schiebers. Größte Brücke 17 mm (Konsole).
 - Schichthöhe 0,2 mm (Empfehlung).
 - Wände: Die CAD-Wände sind Vielfache von 0,45 mm. Gehäusewand und Boden 2,25 mm (5 Linien), die meisten anderen 1,35–1,8 mm. Mindestens 5 Wände einstellen (Empfehlung), damit die Wände massiv drucken.
 - Infill 20–25 % Gyroid (Empfehlung).
@@ -102,8 +102,8 @@ Zwei Varianten für die M3-Gewinde: Standard sind Einschmelzmuttern (`gehaeuse.3
 | `teller.3mf` | Teller mit NFC-Symbol und Schriftzug (ein Objekt, 3 Teile; für Zweifarbdruck den Inlays die 2. Farbe geben) | PETG oder PLA | 1 | Oberseite unten | 200 × 200 × 12,3 |
 | `teller_unterleger_2mm.3mf` | Teller-Unterleger 2 mm (liegt auf dem freien Zellenende, unter dem 3-mm-Unterleger) | PETG oder PLA | 1 | flach | 16,1 × 29 × 2 |
 | `teller_unterleger_3mm.3mf` | Teller-Unterleger 3 mm (zwischen 2-mm-Unterleger und Teller) | PETG oder PLA | 1 | flach | 16,1 × 29 × 3 |
-| `konsole.3mf` | Konsole (fester Boden, Rastfeder ohne Support) | PETG oder PLA | 1 | Boden unten, ohne Support | 90 × 35 × 28 |
-| `kabelkappe.3mf` | Kabelkappe, schließt den Kabelschlitz über dem linken Walzenlager | PETG oder PLA | 1 | auf der ebenen Stirnseite liegend (wie im Export), ohne Support | ca. 11,4 × 9,5 × 10,3 |
+| `konsole.3mf` | Konsole (fester Boden, Rastfeder ohne Support) | PETG oder PLA | 1 | Boden unten, Support nur unter der hinteren Ecke des Kabelschlitzes | 90 × 35 × 28 |
+| `kabelkappe.3mf` | Kabelkappe, schließt den Kabelschlitz über dem linken Walzenlager | PETG oder PLA | 1 | auf der ebenen Stirnseite liegend (wie im Export), ohne Support, mit 3 mm Brim | ca. 9,5 × 11,7 × 15,5 |
 | `tara_schieber.3mf` | Tara-Schieber mit Führungsnuten und Quetschrippen (der TTP223 wird eingeschoben) | PETG oder PLA | 1 | stehend in Einbaulage (wie er im Gehäuse steckt, wie im Export), Support nur für die überstehende Ecke aktivieren (bewährt im Testdruck) | ca. 15,1 × 31,6 × 15,1 |
 | `esp_klemmbuegel63.3mf` | Klemmbügel für das ESP32-S3 (25,4 breit), statt `esp_klemmbuegel` | PETG oder PLA | 0 oder 1 | auf der Seite (Balkenseite unten) | ≈ 41,6 × 16 × 7 |
 | `esp_klemmbuegel.3mf` | Klemmbügel ESP32 38 Pin (28 breit) | PETG oder PLA | 1 | auf der Seite (Profil liegt auf dem Bett) | 41,6 × 5 × 8 |

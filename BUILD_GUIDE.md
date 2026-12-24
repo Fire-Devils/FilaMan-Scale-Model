@@ -72,8 +72,8 @@ The length of the M4 screws depends on the thread depth of the load cell: check 
 
 - Nozzle 0.4 mm. Line width approx. 0.45 mm.
 - Enclosure, plate, console, roller: PETG or PLA. Feet: TPU (95A recommended).
-- Print the console bottom down and without support (the detent spring in the +X cheek is a 45° tongue, all overhangs at most 45°). PLA is what the detent spring is designed for (about 1.2 % strain in use, 1.9 % when the roller is inserted); PETG is still the safer choice if the roller is removed often. Print the roller body and the tare slider in PETG if possible, too. The new back-cover hooks (about 0.5–0.6 % strain) are also designed for PLA.
-- No supports. Largest bridge 17 mm (console).
+- Print the console bottom down, with support only under the rear corner of the cable slot (set as a support enforcer in the Orca project) (the detent spring in the +X cheek is a 45° tongue, all overhangs at most 45°). PLA is what the detent spring is designed for (about 1.2 % strain in use, 1.9 % when the roller is inserted); PETG is still the safer choice if the roller is removed often. Print the roller body and the tare slider in PETG if possible, too. The new back-cover hooks (about 0.5–0.6 % strain) are also designed for PLA.
+- No supports except at the slot corner of the console and the overhanging corner of the tare slider. Largest bridge 17 mm (console).
 - Layer height 0.2 mm (recommendation).
 - Walls: the CAD walls are multiples of 0.45 mm. Enclosure wall and floor 2.25 mm (5 lines), most others 1.35–1.8 mm. Set at least 5 perimeters (recommendation) so the walls print solid.
 - Infill 20–25 % gyroid (recommendation).
@@ -102,8 +102,8 @@ Two variants for the M3 threads: the default uses heat-set inserts (`gehaeuse.3m
 | `teller.3mf` | Plate with NFC symbol and lettering (one object, 3 parts; for two colours give the inlays the 2nd colour) | PETG or PLA | 1 | top side down | 200 × 200 × 12.3 |
 | `teller_unterleger_2mm.3mf` | Plate spacer 2 mm (sits on the free end of the load cell, under the 3 mm spacer) | PETG or PLA | 1 | flat | 16.1 × 29 × 2 |
 | `teller_unterleger_3mm.3mf` | Plate spacer 3 mm (between the 2 mm spacer and the plate) | PETG or PLA | 1 | flat | 16.1 × 29 × 3 |
-| `konsole.3mf` | Console (solid bottom, detent spring without support) | PETG or PLA | 1 | bottom down, no support | 90 × 35 × 28 |
-| `kabelkappe.3mf` | Cable cap, closes the cable slot above the left roller bearing | PETG or PLA | 1 | lying on its flat end face (as exported), no support | approx. 11.4 × 9.5 × 10.3 |
+| `konsole.3mf` | Console (solid bottom, detent spring without support) | PETG or PLA | 1 | bottom down, support only under the rear corner of the cable slot | 90 × 35 × 28 |
+| `kabelkappe.3mf` | Cable cap, closes the cable slot above the left roller bearing | PETG or PLA | 1 | lying on its flat end face (as exported), no support, 3 mm brim | approx. 9.5 × 11.7 × 15.5 |
 | `tara_schieber.3mf` | Tare slider with guide grooves and crush ribs (the TTP223 is slid in) | PETG or PLA | 1 | upright in its installed position (as it sits in the enclosure, as exported), enable support for the overhanging corner only (proven in a test print) | approx. 15.1 × 31.6 × 15.1 |
 | `esp_klemmbuegel63.3mf` | Clamp bracket for the ESP32-S3 (25.4 wide), instead of `esp_klemmbuegel` | PETG or PLA | 0 or 1 | on its side (bar side down) | ≈ 41.6 × 16 × 7 |
 | `esp_klemmbuegel.3mf` | Clamp bracket ESP32 38 pin (28 wide) | PETG or PLA | 1 | on its side (profile lies on the bed) | 41.6 × 5 × 8 |

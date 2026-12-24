@@ -33,7 +33,7 @@ The FilaMan Scale is a compact spool scale for the FilaMan filament management s
 - **Optional two-colour plate** – NFC symbol and "FilaMan" lettering as separate parts in the plate file.
 - **Two board options** – classic ESP32 DevKit (38 pin) or ESP32-S3 DevKitC-1, each with its own clamp bracket. USB plugs in from outside.
 - **With or without heat-set inserts** – `*_m3direkt` variants let the M3 screws cut straight into the plastic.
-- **No supports** (except one small corner on the tare slider), no nuts, no metal spacers.
+- **No supports** (except one small corner each on the tare slider and the console), no nuts, no metal spacers.
 
 ### What you need
 
@@ -60,7 +60,7 @@ The FilaMan Scale is a compact spool scale for the FilaMan filament management s
 - Nozzle 0.4 mm, layer height 0.2 mm
 - At least 5 walls (the CAD walls are multiples of 0.45 mm)
 - Infill 20–25 % gyroid
-- No supports – except the tare slider: print it upright as exported, support on the build plate for the overhanging corner only.
+- No supports – except the tare slider: print it upright as exported, support on the build plate for the overhanging corner only; and the console: support only under the rear corner of the cable slot.
 - A ready-to-print OrcaSlicer project (`filaman_waage_druck.3mf`, 4 plates) is included.
 
 ### Parts
@@ -112,7 +112,7 @@ Die FilaMan-Waage ist eine kompakte Spulenwaage für das FilaMan-Filamentmanagem
 - **Optional zweifarbiger Teller** – NFC-Symbol und „FilaMan“-Schriftzug als eigene Teile in der Tellerdatei.
 - **Zwei Boards** – klassischer ESP32 DevKit (38 Pin) oder ESP32-S3 DevKitC-1, jeweils mit eigenem Klemmbügel. USB wird von außen eingesteckt.
 - **Mit oder ohne Einschmelzmuttern** – bei den `*_m3direkt`-Varianten schneiden die M3-Schrauben direkt ins Plastik.
-- **Kein Support** (außer einer kleinen Ecke am Tara-Schieber), keine Muttern, keine Metall-Distanzhülsen.
+- **Kein Support** (außer je einer kleinen Ecke am Tara-Schieber und an der Konsole), keine Muttern, keine Metall-Distanzhülsen.
 
 ### Das brauchst du
 
@@ -139,7 +139,7 @@ Die FilaMan-Waage ist eine kompakte Spulenwaage für das FilaMan-Filamentmanagem
 - Düse 0,4 mm, Schichthöhe 0,2 mm
 - Mindestens 5 Wände (die CAD-Wände sind Vielfache von 0,45 mm)
 - Infill 20–25 % Gyroid
-- Kein Support – außer am Tara-Schieber: stehend wie exportiert drucken, Support nur vom Druckbett für die überstehende Ecke.
+- Kein Support – außer am Tara-Schieber: stehend wie exportiert drucken, Support nur vom Druckbett für die überstehende Ecke; und an der Konsole: Support nur unter der hinteren Ecke des Kabelschlitzes.
 - Ein fertiges OrcaSlicer-Projekt (`filaman_waage_druck.3mf`, 4 Platten) liegt bei.
 
 ### Aufbau, Verdrahtung, Firmware
