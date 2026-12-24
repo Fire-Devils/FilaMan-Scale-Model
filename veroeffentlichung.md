@@ -73,6 +73,7 @@ The FilaMan Scale is a compact spool scale for the FilaMan filament management s
 | teller_unterleger_2mm / teller_unterleger_3mm (plate spacers) | 1 each | go between the load cell and the plate |
 | konsole (console) | 1 | or `konsole_m3direkt` |
 | walze_koerper / walze_rueckdeckel / walze_klemmschiene (display roller) | 1 each | body also as `m3direkt` |
+| kabelkappe (cable cap) | 1 | closes the cable slot next to the display roller |
 | tara_schieber (tare slider) | 1 | optional |
 | esp_klemmbuegel / esp_klemmbuegel63 / esp_einleger55 | as needed | ESP32 38 pin / ESP32-S3 / 55 mm board |
 | pn_satz_* (NFC spacer set) | 4 / 4 / 8 / 4 | washer, 1 mm, 2 mm, cap |

@@ -30,6 +30,7 @@ Schraubenlängen M4/M5 hängen von der Gewindetiefe der Wägezelle ab: vor dem K
 | `Deckel` | Deckel (ohne PN532-Niederhalter, liegt 0,2 über den vier Kappen; Runde 6: Tasche 1,0 tief über der PN532-Stiftleiste) | PETG | 1 | Oberseite unten | 180 × 180 × 6,8 |
 | `Teller` (+ `Teller_NFC`, `Teller_Schrift`) | Teller mit 16 Speichen und Durchbrüchen (neu in Runde 4), optional zweifarbig | PETG | 1 | Oberseite unten | 200 × 200 × 12,3 |
 | `Konsole` | Konsole (neu, Boden fest); Rastfeder der Walzenrastung als 45°-Zunge (1,8 mm dick, 10 mm lang, Dehnung 1,2 % im Betrieb / 1,9 % beim Einsetzen), ohne Support druckbar | PLA oder PETG | 1 | Boden unten, ohne Support | 90 × 35 × 28 |
+| `Kabelkappe` | Kappe über dem Kabelschlitz im Dach der linken Konsolenwange; Rastnase vorn 0,45 mm, U-Feder hinten (Schenkel 1,0 mm, Haken 0,6 mm, Dehnung rechnerisch < 1 %); Parameter `kk_*` | PLA oder PETG | 1 | auf der ebenen Stirnseite (wie im Export), ohne Support | ca. 11,4 × 9,5 × 10,3 |
 | `Tara_Schieber` | Schieber mit seitlichen Führungsnuten (Platine wird eingeschoben), 2 Quetschrippen und Einführtrichter, trägt den TTP223 (Platine 11,1 × 14,5 mm, 1,0 mm dick; Nutbreite 1,25 mm = 0,125 mm Spiel je Seite oben/unten, Nuttiefe 0,70 mm am +X-Rand und 0,95 mm am −X-Rand; 1,075 mm Luft zwischen Platine und Wandinnenseite zusätzlich zur 0,9-mm-Wand; keine Federzunge mehr) | PETG | 1 | stehend in Einbaulage (wie im Gehäuse, wie im Export), Support für die überstehende Ecke | ca. 15,1 × 31,6 × 15,1 (Konstruktionswerte aus dem Modell: Bounding Box x 15,0, y 31,6, z 15,1) |
 | `ESP_Klemmbuegel63` | Klemmbügel für das ESP32-S3 (25,4 breit): Füße mit Wangen neben den Platinenkanten, zentriert die Platine. **Statt** `ESP_Klemmbuegel` | PETG | 0 oder 1 | auf der Seite (Profil liegt auf dem Bett, Balkenseite unten) | ≈ 41,6 × 16 × 7 |
 | `ESP_Klemmbuegel` | Klemmbügel ESP32 38 Pin (28 breit), Runde 6: Balken 2,4 dick | PETG | 1 | auf der Seite (Profil liegt auf dem Bett) | 41,6 × 5 × 8 |
@@ -86,6 +87,6 @@ Walzenrastung (Konstruktionswerte, noch nicht gedruckt getestet): Die frühere w
 
 | Teil | Größe | Anzahl | Ort |
 |---|---|---|---|
-| Aktiver Summer, zylindrisch | Ø 12,0 × 9,5, zwei Beinchen im Abstand 7,6 | 1 | stehend im Halter am Boden bei X −33 / Y 16, Beinchen nach unten, zwei Adern angelötet und durch den Schlitz nach vorn geführt |
+| Passiver Summer, zylindrisch | Ø 12,0 × 9,5, zwei Beinchen im Abstand 7,6 | 1 | stehend im Halter am Boden bei X −33 / Y 16, Beinchen nach unten, zwei Adern angelötet und durch den Schlitz nach vorn geführt |
 
 Der flache Piezo Ø 27 entfällt, sein Halter und die Bodenschlitze sind weg. Der Wandhalter für einen Piezo Ø 20 bleibt als Alternative im Gehäuse.
