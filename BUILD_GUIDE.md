@@ -161,6 +161,7 @@ Pin table (from `README.md`):
 - **ESP32-S3: do not use GPIO19/GPIO20 for the HX711.** They are the native USB data lines (D-/D+). The HX711 is detected only unreliably there.
 - **Set the PN532 DIP switches to I2C.**
 - **Power:** HX711 and PN532 on 5 V (ESP32 DevKit: "VIN" pin, ESP32-S3 DevKitC-1: "5V" pin), OLED and TTP223 on 3V3.
+- **ESP32-S3 clones: measure the 5V pin before connecting anything.** On some boards the pin ("5V" or "5Vin") is only an input as shipped and carries only about 2 V instead of roughly 5 V when powered over USB. In that case unplug USB, bridge the "IN-OUT" solder pads on the board with solder and measure again. After that, never connect USB and an external 5 V supply at the same time.
 - **Power the TTP223 from the 3V pin of the ESP.**
 - Buzzer (passive): between a free GPIO and GND. Choose the GPIO in the web interface under Setup > Buzzer. Off by default.
 

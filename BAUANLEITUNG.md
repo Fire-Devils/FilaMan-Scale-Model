@@ -161,6 +161,7 @@ Pin-Tabelle (aus `README.de.md`):
 - **ESP32-S3: GPIO19/GPIO20 nicht für den HX711 verwenden.** Das sind die USB-Datenleitungen (D-/D+). Der HX711 wird dort nur unzuverlässig erkannt.
 - **DIP-Schalter am PN532 auf I2C stellen.**
 - **Versorgung:** HX711 und PN532 an 5 V (beim ESP32 DevKit „VIN“, beim ESP32-S3 DevKitC-1 der „5V“-Pin), OLED und TTP223 an 3V3.
+- **ESP32-S3-Nachbauten: 5V-Pin vor dem Anschließen messen.** Bei manchen Boards ist der Pin („5V“ oder „5Vin“) ab Werk nur ein Eingang und führt am USB-Kabel nur etwa 2 V statt rund 5 V. Dann bei abgezogenem USB-Kabel die Lötpads „IN-OUT“ auf dem Board mit Lötzinn verbinden und erneut messen. Danach nie USB und eine externe 5-V-Versorgung gleichzeitig anschließen.
 - **TTP223 am 3V-Pin des ESP betreiben.**
 - Summer (passiv): zwischen einen freien GPIO und GND. Der GPIO wird in der Weboberfläche unter Setup > Buzzer gewählt. Standardmäßig aus.
 
