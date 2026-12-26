@@ -27,7 +27,7 @@ The FilaMan Scale is a compact spool scale for the FilaMan filament management s
 
 - **Ø 200 mm plate** – fits all common spools; every part fits a 220 × 220 mm print bed.
 - **NFC reader built in** – the NFC symbol on the plate sits exactly above the PN532. The reader is mounted in the enclosure (not weighed), its distance to the tag is adjustable with printed spacers.
-- **Clean signal layout** – load cell and HX711 sit in a shielded chamber at the rear, everything that transmits (ESP32, NFC, display) at the front. Only four wires cross between the zones.
+- **Clean signal layout** – load cell and HX711 sit in a separate chamber at the rear, everything that transmits (ESP32, NFC, display) at the front. The chamber can also be shielded if needed. Only four wires cross between the zones.
 - **Tilting display roller** – 0.96" OLED in a roller at the plate edge, adjustable from 15° to 75° with a detent every 15°.
 - **Optional touch tare** (TTP223) and **buzzer**.
 - **Optional two-colour plate** – NFC symbol and "FilaMan" lettering as separate parts in the plate file.
@@ -43,7 +43,8 @@ The FilaMan Scale is a compact spool scale for the FilaMan filament management s
 - PN532 NFC module V3 (set to I2C)
 - 0.96" SSD1306 OLED (I2C)
 - optional: TTP223 touch sensor, Ø 12 mm piezo buzzer
-- USB cable, thin silicone wire, a piece of copper tape (shield, to GND)
+- USB cable, thin silicone wire
+- optional: a piece of copper tape (shield, to GND)
 
 **Hardware**
 - 2 × M4 × 16 socket head (ISO 4762) + 2 × M4 washers – load cell to base
@@ -106,7 +107,7 @@ Die FilaMan-Waage ist eine kompakte Spulenwaage für das FilaMan-Filamentmanagem
 
 - **Teller Ø 200 mm** – passt für alle üblichen Spulen; jedes Teil passt auf ein 220 × 220-mm-Druckbett.
 - **NFC-Leser eingebaut** – das NFC-Symbol auf dem Teller liegt genau über dem PN532. Der Leser sitzt fest im Gehäuse (wird nicht mitgewogen), sein Abstand zum Tag lässt sich mit gedruckten Distanzstücken einstellen.
-- **Saubere Signaltrennung** – Wägezelle und HX711 in einer abgeschirmten Kammer hinten, alles Funkende (ESP32, NFC, Display) vorn. Nur vier Leitungen laufen dazwischen.
+- **Saubere Signaltrennung** – Wägezelle und HX711 in einer getrennten Kammer hinten, alles Funkende (ESP32, NFC, Display) vorn. Bei Bedarf kann die Kammer auch abgeschirmt werden. Nur vier Leitungen laufen dazwischen.
 - **Kippbare Display-Walze** – 0,96"-OLED in einer Walze am Tellerrand, 15° bis 75° verstellbar, rastet alle 15°.
 - **Optional Touch-Tara** (TTP223) und **Summer**.
 - **Optional zweifarbiger Teller** – NFC-Symbol und „FilaMan“-Schriftzug als eigene Teile in der Tellerdatei.
@@ -122,7 +123,8 @@ Die FilaMan-Waage ist eine kompakte Spulenwaage für das FilaMan-Filamentmanagem
 - PN532-NFC-Modul V3 (auf I2C gestellt)
 - 0,96"-SSD1306-OLED (I2C)
 - optional: TTP223-Touchsensor, Piezo-Summer Ø 12 mm
-- USB-Kabel, dünne Silikonlitze, ein Stück Kupferband (Schirm, an GND)
+- USB-Kabel, dünne Silikonlitze
+- optional: ein Stück Kupferband (Schirm, an GND)
 
 **Schrauben & Co.**
 - 2 × M4 × 16 Zylinderkopf (ISO 4762) + 2 × M4-Scheiben – Wägezelle an Boden

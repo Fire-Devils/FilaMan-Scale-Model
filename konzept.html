@@ -47,7 +47,7 @@ th{font-weight:600;color:var(--mut)}
 
 <section class="band"><div class="wrap">
 <h1>Messen hinten, funken vorn</h1>
-<p class="lead">Überarbeiteter Entwurf: Die Wägezelle und der HX711 sitzen hinten in einer abgeschirmten Kammer. Alles, was funkt oder taktet, sitzt vorn. Das Display ist eine drehbare Walze direkt an der Tellerkante, die Waage ist dadurch 29 mm kürzer als im letzten Entwurf.</p>
+<p class="lead">Überarbeiteter Entwurf: Die Wägezelle und der HX711 sitzen hinten in einer getrennten Kammer, die bei Bedarf auch abgeschirmt werden kann. Alles, was funkt oder taktet, sitzt vorn. Das Display ist eine drehbare Walze direkt an der Tellerkante, die Waage ist dadurch 29 mm kürzer als im letzten Entwurf.</p>
 <div class="scroll">
 <svg viewBox="0 0 880 465" style="min-width:680px" role="img" aria-label="Längsschnitt von hinten (links) nach vorn (rechts): HX711 und festes Zellenende hinten, PN532 und ESP32 vorn im Gehäuse, Display-Walze direkt an der Tellerkante">
 <defs><linearGradient id="gMetal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--metal)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>
@@ -174,7 +174,7 @@ th{font-weight:600;color:var(--mut)}
 <text x="126" y="272" text-anchor="middle" style="fill:#e8eaed">ESP32</text>
 <text x="220" y="62" text-anchor="middle" class="sm">fest</text>
 <text x="244" y="186" style="fill:var(--acc)">Träger</text>
-<text x="262" y="142" class="sm">Schirmwand</text>
+<text x="262" y="142" class="sm">Trennwand</text>
 <text x="46" y="186" text-anchor="end" class="sm">Piezo Ø 20, Wand</text><text x="46" y="203" text-anchor="end" class="sm">Ø 27, Boden</text>
 <text x="262" y="226" class="sm">4 Leitungen</text>
 <text x="196" y="96" text-anchor="end" class="sm">Loch + Langloch</text>
@@ -188,7 +188,7 @@ th{font-weight:600;color:var(--mut)}
 <h2>Sieben Entscheidungen</h2>
 <ol class="why">
 <li><strong>Zelle längs, festes Ende hinten</strong>Das Kabel tritt am festen Ende aus und bewegt sich beim Wiegen nicht. Das freie Ende liegt genau unter der Tellermitte. Sockel und Träger haben je ein festes Loch und ein Langloch, damit Balken mit unterschiedlichem Lochabstand passen.</li>
-<li><strong>HX711 in eigener Kammer</strong>Er sitzt rechts direkt neben dem Kabelaustritt. Das Zellenkabel wird auf unter 5 cm gekürzt. Eine Querwand mit Kupferband auf GND trennt die Kammer ab. Ein Stützkondensator sitzt direkt am HX711.</li>
+<li><strong>HX711 in eigener Kammer</strong>Er sitzt rechts direkt neben dem Kabelaustritt. Das Zellenkabel wird auf unter 5 cm gekürzt. Eine Querwand trennt die Kammer ab, bei Bedarf kann sie mit Kupferband auf GND abgeschirmt werden. Ein Stützkondensator sitzt direkt am HX711.</li>
 <li><strong>Nur vier Leitungen nach vorn</strong>VCC, GND, DOUT und SCK laufen verdrillt in einem Bodenkanal: an der rechten Wand nach vorn, dann quer unter dem freien Ende der Zelle hindurch nach links zum ESP32, etwa 17 cm. Die Querung liegt im rechten Winkel, 10 mm unter dem Balken und vor den Messstreifen.</li>
 <li><strong>USB-Kabel steckbar, schräg nach hinten</strong>Der ESP32 liegt um 45° gedreht vorn links, mit USB-Kabel und Piezo auf der Seite gegenüber dem HX711. Der Stecker sitzt in einer Mulde in der Wand, deren Fläche quer zum Stecker steht. Die Buchse liegt höchstens 2 mm dahinter, damit jeder Stecker ganz einrastet, und ein Anschlag hinter der Platine nimmt den Steckdruck auf. Zwei Clips an der linken Außenwand halten das Kabel, wenn es ganz nach hinten laufen soll.</li>
 <li><strong>PN532 fest im Gehäuse</strong>Er wird nicht mitgewogen, seine sechs Leitungen zum ESP32 sind kurz und bleiben vorn. Metallschrauben und Gewindeeinsätze halten 10 mm Abstand zur Antenne.</li>

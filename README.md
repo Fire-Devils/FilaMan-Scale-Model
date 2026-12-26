@@ -19,7 +19,7 @@ The website has the illustrated version of this project ([German version](https:
 
 ## Key features
 
-- Load cell and HX711 sit at the rear in a shielded chamber. Everything that transmits or clocks (ESP32, PN532, display) sits at the front. Only four wires (VCC, GND, DOUT, SCK) run between the two zones.
+- Load cell and HX711 sit at the rear in a separate chamber, which can also be shielded with copper tape if needed. Everything that transmits or clocks (ESP32, PN532, display) sits at the front. Only four wires (VCC, GND, DOUT, SCK) run between the two zones.
 - Plate Ø 200 mm, fits 220 mm print beds. Enclosure Ø 180 mm; the console is a separate part. Every part fits in 220 x 220 x 250 mm.
 - NFC symbol on the plate sits directly above the PN532. The PN532 is fixed in the enclosure (not weighed) and its height above the tag is adjustable with printed spacers (20 mm from the board to the plate surface by default).
 - Supports the classic ESP32 DevKit (55 x 28 mm) and the ESP32-S3 DevKitC-1 (63 x 28 mm). The USB cable is plugged in from outside at a connector recess.
@@ -85,7 +85,7 @@ Summary (full tables with positions and locations in [BUILD_GUIDE.md](BUILD_GUID
 
 - Electronics: ESP32 DevKit or ESP32-S3 DevKitC-1, 5 kg load cell (beam 80 x 12.7 x 12.7 mm), HX711 module, PN532 NFC V3 (DIP switches to I2C), 0.96" SSD1306 OLED (I2C), optional TTP223 and piezo, USB cable.
 - Fasteners: M4 x 16 screws for the fixed end of the load cell, M4 x 20 for the plate (length depends on the thread depth of your cell, check before buying), M3 countersunk and button head screws, M3 heat-set inserts. No nuts, no metal spacers.
-- Consumables: PETG, TPU 95A for the four feet, optional second PETG colour, copper tape, thin silicone wire, 500 g calibration weight.
+- Consumables: PETG, TPU 95A for the four feet, optional second PETG colour, optional copper tape (shielding), thin silicone wire, 500 g calibration weight.
 
 ## License
 

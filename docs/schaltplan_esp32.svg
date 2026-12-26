@@ -66,8 +66,8 @@
 <text x="540" y="292" font-size="11" text-anchor="middle" font-weight="bold" fill="#7b1fa2" >DOUT</text>
 <text x="540" y="342" font-size="11" text-anchor="middle" font-weight="bold" fill="#00897b" >SCK</text>
 <rect x="430" y="500" width="220" height="46" rx="8" fill="#fbe9d7" stroke="#37474f" stroke-width="2.5"/>
-<text x="540" y="520" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" >Kupferband-Schirm</text>
-<text x="540" y="537" font-size="12" text-anchor="middle" font-weight="normal" fill="#444" >Copper-tape shield</text>
+<text x="540" y="520" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" >Kupferband-Schirm (optional)</text>
+<text x="540" y="537" font-size="12" text-anchor="middle" font-weight="normal" fill="#444" >Copper-tape shield (optional)</text>
 <rect x="990" y="130" width="280" height="120" rx="8" fill="#f4f6f8" stroke="#37474f" stroke-width="2.5"/>
 <text x="1130" y="153" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" >PN532 V3 (NFC)</text>
 <text x="1130" y="171" font-size="11" text-anchor="middle" font-weight="bold" fill="#b71c1c" >DIP-Schalter auf I2C / DIP to I2C</text>
